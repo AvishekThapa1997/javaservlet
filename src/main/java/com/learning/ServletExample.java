@@ -12,32 +12,32 @@ import jakarta.servlet.annotation.WebServlet;
 @WebServlet("/servlet")
 public class ServletExample implements Servlet {
 
-    private ServletConfig servletConfig;
+	private ServletConfig servletConfig;
 
-    @Override
-    public void init(ServletConfig config) throws ServletException {
-        System.out.println("ServletExample Initialized");
-        this.servletConfig = config;
-    }
+	@Override
+	public void init(ServletConfig config) throws ServletException {
+		System.out.println("ServletExample Initialized");
+		this.servletConfig = config;
+	}
 
-    @Override
-    public ServletConfig getServletConfig() {
-        return this.servletConfig;
-    }
+	@Override
+	public ServletConfig getServletConfig() {
+		return this.servletConfig;
+	}
 
-    @Override
-    public void service(ServletRequest req, ServletResponse res) throws ServletException, IOException {
-        System.out.println("ServletExample");
-    }
+	@Override
+	public void service(ServletRequest req, ServletResponse res) throws ServletException, IOException {
+		System.out.println("ServletExample");
+	}
 
-    @Override
-    public String getServletInfo() {
-        return "ServelExample";
-    }
+	@Override
+	public String getServletInfo() {
+		return "ServelExample";
+	}
 
-    @Override
-    public void destroy() {
-        System.out.println("Destroying ServletExample");
-    }
+	@Override
+	public void destroy() {
+		System.out.println("Servlet Destroyed");
+	}
 
 }

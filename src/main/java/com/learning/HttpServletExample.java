@@ -11,22 +11,26 @@ import java.io.IOException;
 @WebServlet("/httpservlet")
 public class HttpServletExample extends HttpServlet {
 
-    @Override
-    protected void doGet(
-            HttpServletRequest request,
-            HttpServletResponse response) throws IOException {
+	@Override
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
 
-        response.setContentType("text/plain");
-        response.getWriter().write("I am HttpServlet");
-    }
+		response.setContentType("text/plain");
+		response.getWriter().write("I am HttpServlet");
+	}
 
-    @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        System.out.println("Serving post request");
-    }
+	@Override
+	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		System.out.println("Serving post request");
+	}
 
-    @Override
-    public void init() throws ServletException {
-        System.out.println("HelloServlet initialized");
-    }
+	@Override
+	public void init() throws ServletException {
+		System.out.println("HelloServlet initialized");
+	}
+
+	@Override
+	public void destroy() {
+		System.out.println("HttpServlet destroyed");
+	}
+
 }
