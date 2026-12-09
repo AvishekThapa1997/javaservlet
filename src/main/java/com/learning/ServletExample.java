@@ -18,6 +18,7 @@ public class ServletExample implements Servlet {
 	public void init(ServletConfig config) throws ServletException {
 		System.out.println("ServletExample Initialized");
 		this.servletConfig = config;
+		this.servletConfig.getServletContext().setAttribute("message", "I was set from servlet context");
 	}
 
 	@Override

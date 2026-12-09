@@ -1,5 +1,6 @@
 package com.learning;
 
+import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -13,9 +14,12 @@ public class HttpServletExample extends HttpServlet {
 
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
-
+		ServletContext servletContext = getServletContext();
+		String message = (String) servletContext.getAttribute("message");
 		response.setContentType("text/plain");
-		response.getWriter().write("I am HttpServlet");
+		response.getWriter()
+			.write("I am HttpServlet " + message + " " + "Context Path is : " + servletContext.getContextPath()
+					+ "Context Set From XML " + servletContext.getInitParameter("application"));
 	}
 
 	@Override
