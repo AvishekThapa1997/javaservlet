@@ -12,6 +12,14 @@
   <servlet>
     <servlet-name>genericservlet</servlet-name>
     <servlet-class>com.learning.GenericServletExample</servlet-class>
+    <init-param>
+      <param-name>pageSize</param-name>
+      <param-value>50</param-value>
+    </init-param>
+    <init-param>
+      <param-name>currPage</param-name>
+      <param-value>10</param-value>
+    </init-param>
   </servlet>
 
 

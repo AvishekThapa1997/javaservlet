@@ -7,9 +7,12 @@ import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
+import jakarta.servlet.annotation.WebInitParam;
 import jakarta.servlet.annotation.WebServlet;
 
-@WebServlet("/servlet")
+@WebServlet(urlPatterns = "/servlet", initParams = { @WebInitParam(name = "pageSize", value = "100"),
+		@WebInitParam(name = "currPage", value = "50") })
+
 public class ServletExample implements Servlet {
 
 	private ServletConfig servletConfig;
