@@ -24,8 +24,9 @@ public class HttpServletExample extends HttpServlet {
 				+ String.format("Page Size is %s and Current page is %s", pageSize, currPage);
 		response.setContentType("text/plain");
 		response.getWriter()
-			.write("I am HttpServlet " + message + " " + "Context Path is : " + servletContext.getContextPath()
-					+ "Context Set From XML " + servletContext.getInitParameter("application"));
+			.write("I am Updated. I am HttpServlet " + message + " " + "Context Path is : "
+					+ servletContext.getContextPath() + "Context Set From XML "
+					+ servletContext.getInitParameter("application"));
 	}
 
 	@Override
